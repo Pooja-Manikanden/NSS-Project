@@ -9,6 +9,7 @@ const connectDB = require("./config/db");
 // Import routes
 const userRoutes = require("./routes/userRoutes");
 const documentRoutes = require("./routes/documentRoutes");
+const templateRoutes = require("./routes/templateRoutes");
 
 const app = express();
 
@@ -16,7 +17,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Home / Test route
+// Home route
 app.get("/", (req, res) => {
     res.status(200).json({
         success: true,
@@ -24,13 +25,16 @@ app.get("/", (req, res) => {
     });
 });
 
-// User API routes
+// User routes
 app.use("/api/users", userRoutes);
 
-// Document API routes
+// Document routes
 app.use("/api/documents", documentRoutes);
 
-// Start server only after MongoDB connects
+// Template routes
+app.use("/api/templates", templateRoutes);
+
+// Start server
 const startServer = async () => {
     try {
         await connectDB();
